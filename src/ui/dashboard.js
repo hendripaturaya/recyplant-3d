@@ -113,17 +113,41 @@ export function createDashboard(hudContainer, handlers) {
         </aside>
       </div>
 
-      <aside class="right-column">
-        <div class="panel-card" id="inspector-card">
-          <div class="section-title">Inspeksi Objek 3D</div>
+      <div class="right-column inspector-wrapper" id="inspector-wrapper">
+        <button
+          class="btn inspector-reopen-tab"
+          id="btn-show-inspector"
+          type="button"
+          aria-label="Tampilkan Keterangan Objek"
+          aria-expanded="false"
+        >
+          <span class="tab-chevron">&#9664;</span>
+          <span>Info Objek</span>
+        </button>
+
+        <aside class="panel-card inspector-dock" id="inspector-card">
+          <div class="controls-header">
+            <span class="controls-header-title">Inspeksi Objek 3D</span>
+            <button
+              class="btn-panel-toggle"
+              id="btn-hide-inspector"
+              type="button"
+              aria-label="Sembunyikan Keterangan Objek"
+              aria-expanded="true"
+              title="Sembunyikan keterangan objek"
+            >
+              <span>&#9654;</span>
+              <span>Hide</span>
+            </button>
+          </div>
           <div id="inspector-body">
             <div class="inspector-title">Siap Inspeksi</div>
             <p class="hint-bar">
               Klik mesin, conveyor, kontainer, rambu K3, atau sampah pada jalur 3D untuk melihat spesifikasi teknis. Gunakan drag mouse untuk orbit, scroll untuk zoom, dan klik kanan untuk menggeser.
             </p>
           </div>
-        </div>
-      </aside>
+        </aside>
+      </div>
     </div>
   `;
 
@@ -159,6 +183,9 @@ export function createDashboard(hudContainer, handlers) {
   const controlsWrapper = hudContainer.querySelector('#controls-wrapper');
   const btnHideControls = hudContainer.querySelector('#btn-hide-controls');
   const btnShowControls = hudContainer.querySelector('#btn-show-controls');
+  const inspectorWrapper = hudContainer.querySelector('#inspector-wrapper');
+  const btnHideInspector = hudContainer.querySelector('#btn-hide-inspector');
+  const btnShowInspector = hudContainer.querySelector('#btn-show-inspector');
 
   const setControlsVisible = (visible) => {
     controlsWrapper.classList.toggle('is-collapsed', !visible);
@@ -168,6 +195,15 @@ export function createDashboard(hudContainer, handlers) {
 
   btnHideControls.addEventListener('click', () => setControlsVisible(false));
   btnShowControls.addEventListener('click', () => setControlsVisible(true));
+
+  const setInspectorVisible = (visible) => {
+    inspectorWrapper.classList.toggle('is-collapsed', !visible);
+    btnHideInspector.setAttribute('aria-expanded', String(visible));
+    btnShowInspector.setAttribute('aria-expanded', String(visible));
+  };
+
+  btnHideInspector.addEventListener('click', () => setInspectorVisible(false));
+  btnShowInspector.addEventListener('click', () => setInspectorVisible(true));
 
   function setBadge(el, isOn) {
     el.textContent = isOn ? 'ON' : 'OFF';
